@@ -1,0 +1,5 @@
+
+
+spring:
+  mongodb:
+    uri: mongodb://istad_mongo:qwerqwer@localhost:27018/springdatamongo?authSource=admin
