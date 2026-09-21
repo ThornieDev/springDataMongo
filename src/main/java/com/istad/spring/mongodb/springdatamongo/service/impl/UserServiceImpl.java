@@ -40,11 +40,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public boolean deleteUser(String id) {
-        if (userRepository.existsById(id)) {
-            userRepository.deleteById(id);
-            return true;
-        }
+    public boolean deleteUser(List<String> id) {
         return false;
     }
+
 }

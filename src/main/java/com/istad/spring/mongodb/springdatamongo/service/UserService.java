@@ -14,5 +14,5 @@ public interface UserService {
 
     User updateUser(String id, User user);
 
-    boolean deleteUser(String id);
+    boolean deleteUser(List<String> id);
 }

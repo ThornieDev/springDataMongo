@@ -3,12 +3,15 @@ package com.istad.spring.mongodb.springdatamongo.controller;
 import com.istad.spring.mongodb.springdatamongo.domain.User;
 import com.istad.spring.mongodb.springdatamongo.dto.UserResponse;
 import com.istad.spring.mongodb.springdatamongo.mapper.UserMapper;
+import com.istad.spring.mongodb.springdatamongo.repository.UserRepository;
 import com.istad.spring.mongodb.springdatamongo.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -22,6 +25,8 @@ public class UserController {
 
     @Autowired
     private UserMapper userMapper;
+    @Autowired
+    private UserRepository userRepository;
 
     @GetMapping
     public List<UserResponse> getAllUsers() {
@@ -52,8 +57,12 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable String id) {
-        boolean isDeleted = userService.deleteUser(id);
-        return isDeleted ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
+    public ResponseEntity<UserResponse> deleteUser(@PathVariable String id) {
+        Optional<User> user = userRepository.findById(id);
+        if (user.isPresent()) {
+            userRepository.deleteById(id);
+        }
+        return ResponseEntity.ok().build();
     }
+
 }

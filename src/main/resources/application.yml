@@ -1,5 +1,54 @@
 
-
 spring:
-  mongodb:
-    uri: mongodb://istad_mongo:qwerqwer@localhost:27018/springdatamongo?authSource=admin
+  application:
+    name: myapp
+  config:
+    import:
+      - "vault://"
+  cloud:
+    compatibility-verifier:
+      enabled: false
+    vault:
+      host: 127.0.0.1
+      port: 8200
+      scheme: http
+      authentication: APPROLE
+      app-role:
+        role-id: ${VAULT_ROLE_ID}
+        secret-id: ${VAULT_SECRET_ID}
+        app-role-path: approle
+      kv:
+        enabled: true
+        backend: secret
+        application-name: mongo
+        #  cloud:
+        #    compatibility-verifier:
+        #      enabled: false  # Disables the Spring Boot 4.1.1 version warning check
+        #    vault:
+        #      host: ${VAULT_HOST:127.0.0.1}
+        #      port: ${VAULT_PORT:8200}
+        #      scheme: ${VAULT_SCHEME:http}
+        #      authentication: TOKEN
+        #      token: ${VAULT_TOKEN}
+        #      kv:
+        #        enabled: true
+        #        backend: secret
+        #        application-name: ${spring.application.name}
+  data:
+    mongodb:
+      auto-index-creation: true
+      #      host: ${spring.data.mongodb.host:}
+      #      port: ${spring.data.mongodb.port:}
+      #      database: ${spring.data.mongodb.database:}
+      #      username: ${spring.data.mongodb.username:}
+      #      password: ${spring.data.mongodb.password:}
+      #      authentication-database: ${spring.data.mongodb.authentication-database:admin}
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
+    org.springframework.cloud.vault: DEBUG
+    org.springframework.vault: DEBUG
